@@ -1,6 +1,37 @@
-// place your custom styles here
 .vp-blog-hero {
   background-color: black;
   overflow: hidden;
   transition: all 0.3s ease-in-out;
+}
+
+// Keep the existing radii as a fallback; shape cards, controls and their clipped
+// children consistently, including theme components and generated decorations.
+@supports (corner-shape: squircle) {
+  :where(*),
+  :where(*)::before,
+  :where(*)::after {
+    corner-shape: squircle;
+  }
+
+  // Circular indicators must stay circular, especially the scroll-progress ring.
+  :where(
+    .noise-toggle-dot,
+    .vp-back-to-top-button,
+    .vp-contributor-avatar,
+    .vp-blog-type-icon-wrapper,
+    .vp-portfolio-media,
+    .vp-notice-title .close-icon
+  ) {
+    corner-shape: round;
+  }
+
+  :where(.Lumen .month h2)::before,
+  :where(.timeline-wrapper .motto)::before,
+  :where(.timeline-wrapper .timeline-year-title span)::before,
+  :where(.timeline-wrapper .timeline-date)::before,
+  :where(.vp-portfolio:not(.bg))::after,
+  :where(.vp-password-modal input[type='checkbox'])::after,
+  :where(.redirect-modal-hint input[type='checkbox'])::after {
+    corner-shape: round;
+  }
 }
